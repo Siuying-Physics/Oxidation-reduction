@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>氧化還原反應 - 選擇題測驗 | HKDSE 化學科</title>
+    <style>
+        :root {
+            --primary: #1a3c5e;
+            --primary-light: #2c5f8a;
+            --accent: #e8833a;
+            --accent-light: #f5a623;
+            --success: #2d8b4e;
+            --danger: #c0392b;
+            --bg: #f5f0eb;
+            --card-bg: #ffffff;
+            --border: #d9d0c5;
+            --text: #2c2c2c;
+            --text-light: #5c5c5c;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang HK', 'Heiti TC', sans-serif;
+            --font-body: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang HK', 'Heiti TC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(160deg, #f0ece6 0%, #e8e2d8 30%, #f2efe8 60%, #eae4db 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.7;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle chemistry-themed background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.025;
+            background-image:
+                radial-gradient(circle at 15% 20%, #1a3c5e 1px, transparent 1px),
+                radial-gradient(circle at 75% 35%, #1a3c5e 1px, transparent 1px),
+                radial-gradient(circle at 40% 65%, #1a3c5e 1px, transparent 1px),
+                radial-gradient(circle at 85% 75%, #1a3c5e 1px, transparent 1px),
+                radial-gradient(circle at 20% 80%, #e8833a 1px, transparent 1px),
+                radial-gradient(circle at 60% 15%, #e8833a 1px, transparent 1px),
+                radial-gradient(circle at 90% 50%, #e8833a 1px, transparent 1px);
+            background-size: 200px 200px;
+        }
+
+        .app-container {
+            max-width: 880px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 32px 24px 20px;
+            margin-bottom: 24px;
+        }
+        .header .icon-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 6px;
+        }
+        .header .chemistry-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(26, 60, 94, 0.25);
+        }
+        .header h1 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.03em;
+        }
+        .header .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            letter-spacing: 0.02em;
+        }
+        .header .badge-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .badge {
+            display: inline-block;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            letter-spacing: 0.02em;
+        }
+        .badge.accent {
+            border-color: var(--accent-light);
+            color: var(--accent);
+            background: #fef9f4;
+        }
+
+        /* Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px 30px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card h2 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0e8dc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 .section-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.9rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Form inputs */
+        .form-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 140px;
+            margin-bottom: 8px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            letter-spacing: 0.02em;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+            background: #fafaf8;
+            color: var(--text);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(44, 95, 138, 0.1);
+            background: #fff;
+        }
+        .form-group input::placeholder {
+            color: #b5b0a8;
+        }
+
+        /* Question styling */
+        .question-block {
+            background: #fafaf7;
+            border: 1.5px solid #ece7de;
+            border-radius: var(--radius-sm);
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .question-block:last-child {
+            margin-bottom: 0;
+        }
+        .question-block.answered {
+            border-color: #c8d6e0;
+            background: #f9fbfd;
+        }
+        .question-block.correct-review {
+            border-left: 5px solid var(--success);
+            background: #f6fbf7;
+        }
+        .question-block.incorrect-review {
+            border-left: 5px solid var(--danger);
+            background: #fdf7f6;
+        }
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .q-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--text);
+            padding-top: 4px;
+            line-height: 1.6;
+        }
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            background: #fff;
+            font-size: 0.93rem;
+            user-select: none;
+        }
+        .option-item:hover {
+            background: #f0f4f8;
+            border-color: #d0dce6;
+        }
+        .option-item input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #c0b8aa;
+            border-radius: 50%;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            background: #fff;
+        }
+        .option-item input[type="radio"]:checked {
+            border-color: var(--primary-light);
+            background: var(--primary-light);
+            box-shadow: inset 0 0 0 4px #fff;
+        }
+        .option-item:has(input:checked) {
+            background: #e9f0f7;
+            border-color: var(--primary-light);
+            font-weight: 600;
+        }
+        .option-letter {
+            font-weight: 700;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Buttons */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 13px 36px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 28px;
+            cursor: pointer;
+            letter-spacing: 0.03em;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(26, 60, 94, 0.3);
+        }
+        .btn-primary:hover {
+            background: #1f4d73;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 60, 94, 0.4);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(26, 60, 94, 0.3);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: #f5f8fb;
+        }
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Results */
+        .results-container {
+            display: none;
+        }
+        .results-container.active {
+            display: block;
+        }
+        .score-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #fafdf9 0%, #f5faf7 100%);
+            border-radius: var(--radius);
+            border: 2px solid #d5e8d5;
+            margin-bottom: 20px;
+        }
+        .score-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: 0.02em;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+        }
+        .score-circle.high {
+            background: linear-gradient(135deg, #2d8b4e, #3cb064);
+        }
+        .score-circle.mid {
+            background: linear-gradient(135deg, #e8833a, #f0a050);
+        }
+        .score-circle.low {
+            background: linear-gradient(135deg, #c0392b, #d94a3a);
+        }
+        .score-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .score-detail {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* Explanation box */
+        .explanation-box {
+            background: #fdfcf8;
+            border: 1.5px solid #e8e2d4;
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            margin-top: 12px;
+            display: none;
+        }
+        .explanation-box.visible {
+            display: block;
+        }
+        .explanation-box .ai-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0e8f4;
+            color: #6b3fa0;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 14px;
+            margin-bottom: 8px;
+            letter-spacing: 0.03em;
+        }
+        .explanation-box .ai-label .sparkle {
+            font-size: 1rem;
+        }
+        .explanation-box p {
+            font-size: 0.9rem;
+            color: #3d3d3d;
+            line-height: 1.7;
+        }
+        .explanation-box .key-point {
+            display: inline-block;
+            background: #fffde7;
+            border: 1px solid #f0e68c;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin: 2px 2px;
+        }
+
+        /* Status indicators */
+        .status-correct {
+            color: var(--success);
+            font-weight: 700;
+        }
+        .status-incorrect {
+            color: var(--danger);
+            font-weight: 700;
+        }
+        .answer-compare {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        .answer-compare span {
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-weight: 600;
+        }
+        .your-answer {
+            background: #fef5f0;
+            color: #b85c1a;
+            border: 1px solid #f0c8a0;
+        }
+        .correct-answer-tag {
+            background: #eaf7ed;
+            color: #1e6b3a;
+            border: 1px solid #b8dcc4;
+        }
+
+        /* Toast / notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            padding: 12px 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            display: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.35s ease;
+        }
+        .toast.show {
+            display: block;
+        }
+        .toast.success {
+            background: #2d8b4e;
+            color: #fff;
+        }
+        .toast.error {
+            background: #c0392b;
+            color: #fff;
+        }
+        .toast.info {
+            background: #2c5f8a;
+            color: #fff;
+        }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* Spinner */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .card {
+                padding: 18px 14px;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .btn {
+                padding: 11px 22px;
+                font-size: 0.9rem;
+            }
+            .score-circle {
+                width: 90px;
+                height: 90px;
+                font-size: 2rem;
+            }
+            .option-item {
+                font-size: 0.85rem;
+                padding: 8px 10px;
+            }
+            .q-text {
+                font-size: 0.88rem;
+            }
+        }
+
+        /* Print-friendly adjustments */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+            }
+            .btn-row,
+            .toast,
+            #emailStatusArea {
+                display: none !important;
+            }
+            .results-container {
+                display: block !important;
+            }
+            .explanation-box {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ============ HEADER ============ -->
+        <div class="header">
+            <div class="icon-row">
+                <div class="chemistry-icon">⚗️</div>
+                <h1>氧化還原反應 選擇題測驗</h1>
+            </div>
+            <p class="subtitle">Redox Reactions — Multiple Choice Quiz</p>
+            <div class="badge-row">
+                <span class="badge">📚 HKDSE 化學科</span>
+                <span class="badge accent">🔬 氧化還原</span>
+                <span class="badge">📝 共 5 題 · 每題 20 分</span>
+            </div>
+        </div>
+
+        <!-- ============ STUDENT INFO CARD ============ -->
+        <div class="card" id="studentInfoCard">
+            <h2><span class="section-num">📋</span> 學生個人資料</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="studentName">👤 學生姓名</label>
+                    <input type="text" id="studentName" placeholder="請輸入姓名" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentClass">🏫 班別</label>
+                    <input type="text" id="studentClass" placeholder="例如：5A / F.5B" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentNumber">🔢 學號</label>
+                    <input type="text" id="studentNumber" placeholder="例如：12 / S12345" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ QUIZ CARD ============ -->
+        <div class="card" id="quizCard">
+            <h2><span class="section-num">📝</span> 選擇題測驗</h2>
+            <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:16px;">
+                ⚠️ 請回答以下全部 <strong>5 條</strong> 有關氧化還原反應的題目。每題只有一個正確答案。
+            </p>
+            <div id="questionsContainer">
+                <!-- Questions will be rendered by JavaScript -->
+            </div>
+        </div>
+
+        <!-- ============ ACTIONS ============ -->
+        <div class="btn-row" style="margin-bottom:24px;">
+            <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">
+                ✅ 完成並提交
+            </button>
+            <button class="btn btn-outline" id="resetBtn" onclick="resetQuiz()">
+                🔄 重新作答
+            </button>
+        </div>
+
+        <!-- ============ EMAIL STATUS AREA ============ -->
+        <div id="emailStatusArea" style="text-align:center;margin-bottom:8px;min-height:24px;"></div>
+
+        <!-- ============ RESULTS SECTION ============ -->
+        <div class="results-container" id="resultsContainer">
+            <div class="card" id="resultsCard">
+                <h2><span class="section-num">📊</span> 成績報告</h2>
+                <div id="scoreDisplay"></div>
+                <div id="detailedResults"></div>
+                <div id="emailReportStatus" style="text-align:center;margin-top:16px;"></div>
+            </div>
+            <div class="btn-row" style="margin-top:16px;">
+                <button class="btn btn-outline" onclick="window.print()">
+                    🖨️ 列印成績報告
+                </button>
+                <button class="btn btn-outline" onclick="scrollToQuiz()">
+                    🔍 返回測驗題目
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== QUESTION BANK ====================
+        const questions = [{
+            id: 1,
+            text: '在反應 Zn(s) + 2Ag⁺(aq) → Zn²⁺(aq) + 2Ag(s) 中，哪一種物質是<strong>還原劑</strong>（Reducing Agent）？',
+            options: {
+                A: 'Zn(s)',
+                B: 'Ag⁺(aq)',
+                C: 'Zn²⁺(aq)',
+                D: 'Ag(s)'
+            },
+            correct: 'A',
+            explanation: `
+                    <strong>正確答案：A — Zn(s)（鋅金屬）</strong><br><br>
+                    <strong>🔍 概念分析：</strong><br>
+                    還原劑（Reducing Agent）是指<span class="key-point">在反應中失去電子、本身被氧化</span>的物質。換句話說，還原劑會<span class="key-point">使另一物質還原</span>，同時自身被氧化。<br><br>
+                    <strong>📐 氧化數變化分析：</strong><br>
+                    • Zn(s)：氧化數由 <strong>0</strong> → <strong>+2</strong>（Zn²⁺），<span style="color:#c0392b;">失去 2 個電子 → 被氧化</span><br>
+                    • Ag⁺(aq)：氧化數由 <strong>+1</strong> → <strong>0</strong>（Ag），<span style="color:#2d8b4e;">獲得 1 個電子 → 被還原</span><br><br>
+                    Zn 失去了電子（被氧化），因此 Zn 是<strong>還原劑</strong>，它把 Ag⁺ 還原成 Ag。<br>
+                    Ag⁺ 獲得了電子（被還原），因此 Ag⁺ 是<strong>氧化劑</strong>。<br><br>
+                    <strong>💡 記憶口訣：</strong>「還原劑被氧化，氧化劑被還原」— 名稱與自身的變化「相反」。
+                `
+        }, {
+            id: 2,
+            text: '在化合物 <strong>KMnO₄</strong>（高錳酸鉀）中，錳（Mn）的<strong>氧化數</strong>是多少？',
+            options: {
+                A: '+2',
+                B: '+4',
+                C: '+7',
+                D: '+8'
+            },
+            correct: 'C',
+            explanation: `
+                    <strong>正確答案：C — +7</strong><br><br>
+                    <strong>🔍 計算方法：</strong><br>
+                    計算氧化數時，需遵循以下規則：<br>
+                    ① 化合物整體的氧化數總和 = <strong>0</strong>（電中性）<br>
+                    ② 鉀（K，第 I 族）的氧化數 = <strong>+1</strong><br>
+                    ③ 氧（O）的氧化數（在大多數化合物中）= <strong>-2</strong><br><br>
+                    <strong>📐 設 Mn 的氧化數為 x：</strong><br>
+                    KMnO₄： (+1) + x + 4 × (-2) = 0<br>
+                    → 1 + x - 8 = 0<br>
+                    → x - 7 = 0<br>
+                    → <strong>x = +7</strong><br><br>
+                    <strong>🧪 相關概念：</strong>Mn 在 KMnO₄ 中處於最高氧化態（+7），因此 MnO₄⁻ 是一個強<strong>氧化劑</strong>，在酸化條件下可被還原至 Mn²⁺（氧化數 +2），過程中 Mn 的氧化數下降了 5，即獲得 5 個電子。這在 HKDSE 的滴定實驗（如與 Fe²⁺ 反應）中經常出現。
+                `
+        }, {
+            id: 3,
+            text: '下列哪一個反應<strong>屬於</strong>氧化還原反應（Redox Reaction）？',
+            options: {
+                A: 'HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)',
+                B: 'AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)',
+                C: '2Na(s) + Cl₂(g) → 2NaCl(s)',
+                D: 'CaCO₃(s) → CaO(s) + CO₂(g)'
+            },
+            correct: 'C',
+            explanation: `
+                    <strong>正確答案：C — 2Na(s) + Cl₂(g) → 2NaCl(s)</strong><br><br>
+                    <strong>🔍 判斷方法：</strong>氧化還原反應的特徵是<span class="key-point">反應前後有元素的氧化數發生改變</span>。<br><br>
+                    <strong>📐 逐一分析：</strong><br>
+                    <strong>A：</strong>HCl + NaOH → NaCl + H₂O<br>
+                    H(+1)、Cl(-1)、Na(+1)、O(-2) 的氧化數<strong>全部沒有改變</strong> → 這是<span style="color:#5c5c5c;">酸鹼中和反應</span>，非 redox。<br><br>
+                    <strong>B：</strong>AgNO₃ + NaCl → AgCl↓ + NaNO₃<br>
+                    Ag(+1)、NO₃⁻(-1)、Na(+1)、Cl(-1) 氧化數<strong>全部沒有改變</strong> → 這是<span style="color:#5c5c5c;">沉澱反應</span>，非 redox。<br><br>
+                    <strong>C：✅</strong>2Na + Cl₂ → 2NaCl<br>
+                    Na：氧化數 <strong>0 → +1</strong>（失去電子，被氧化）<br>
+                    Cl：氧化數 <strong>0 → -1</strong>（獲得電子，被還原）<br>
+                    → 有氧化數改變，<strong>屬於 redox 反應</strong>。<br><br>
+                    <strong>D：</strong>CaCO₃ → CaO + CO₂<br>
+                    Ca(+2)、C(+4)、O(-2) 氧化數<strong>全部沒有改變</strong> → 這是<span style="color:#5c5c5c;">熱分解反應</span>，非 redox。<br><br>
+                    <strong>💡 關鍵技巧：</strong>當反應中出現<strong>單質元素</strong>（氧化數 = 0）變成化合物，或化合物變成單質時，幾乎必定是氧化還原反應。
+                `
+        }, {
+            id: 4,
+            text: '考慮半反應式：<br><strong>Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O</strong><br>鉻（Cr）的氧化數變化是？',
+            options: {
+                A: '由 +6 變為 +3（每個 Cr 獲得 3 個電子）',
+                B: '由 +3 變為 +6（每個 Cr 失去 3 個電子）',
+                C: '由 +7 變為 +3（每個 Cr 獲得 4 個電子）',
+                D: '由 +6 變為 +2（每個 Cr 獲得 4 個電子）'
+            },
+            correct: 'A',
+            explanation: `
+                    <strong>正確答案：A — 由 +6 變為 +3（每個 Cr 獲得 3 個電子）</strong><br><br>
+                    <strong>🔍 逐步分析：</strong><br>
+                    <strong>第一步：計算 Cr₂O₇²⁻ 中 Cr 的氧化數</strong><br>
+                    設 Cr 的氧化數為 x：<br>
+                    Cr₂O₇²⁻：2x + 7×(-2) = -2 → 2x - 14 = -2 → 2x = 12 → <strong>x = +6</strong><br>
+                    所以每個 Cr 原子的氧化數為 <strong>+6</strong>。<br><br>
+                    <strong>第二步：產物中 Cr³⁺ 的氧化數</strong><br>
+                    Cr³⁺ 是 Cr 的離子，氧化數直接就是 <strong>+3</strong>。<br><br>
+                    <strong>第三步：計算變化</strong><br>
+                    氧化數由 <strong>+6 → +3</strong>，下降了 3，即<span class="key-point">每個 Cr 原子獲得 3 個電子</span>。<br>
+                    由於 Cr₂O₇²⁻ 含有 <strong>2 個 Cr</strong>，總共獲得 <strong>6 個電子</strong>（與半反應式中的 6e⁻ 吻合 ✅）。<br><br>
+                    <strong>🧪 HKDSE 常見考點：</strong>Cr₂O₇²⁻（重鉻酸根離子）是常用的<strong>氧化劑</strong>，在氧化還原滴定中（例如測定鐵含量），Cr 由橙色的 Cr₂O₇²⁻（+6）被還原成綠色的 Cr³⁺（+3）。
+                `
+        }, {
+            id: 5,
+            text: '在反應 <strong>2FeCl₃(aq) + 2KI(aq) → 2FeCl₂(aq) + I₂(aq) + 2KCl(aq)</strong> 中，下列哪項描述是<strong>正確</strong>的？',
+            options: {
+                A: 'Fe³⁺ 被氧化（Oxidized）',
+                B: 'I⁻ 被氧化（Oxidized）',
+                C: 'Fe³⁺ 是還原劑（Reducing Agent）',
+                D: 'Cl⁻ 是氧化劑（Oxidizing Agent）'
+            },
+            correct: 'B',
+            explanation: `
+                    <strong>正確答案：B — I⁻ 被氧化（Oxidized）</strong><br><br>
+                    <strong>🔍 逐步分析氧化數變化：</strong><br>
+                    <strong>Fe：</strong>FeCl₃ 中 Fe = <strong>+3</strong> → FeCl₂ 中 Fe = <strong>+2</strong><br>
+                    → 氧化數下降 1，<span style="color:#2d8b4e;">獲得電子 → 被還原</span><br>
+                    → Fe³⁺（或 FeCl₃）是<strong>氧化劑</strong>（它令 I⁻ 被氧化）<br><br>
+                    <strong>I：</strong>KI 中 I = <strong>-1</strong> → I₂ 中 I = <strong>0</strong><br>
+                    → 氧化數上升 1，<span style="color:#c0392b;">失去電子 → 被氧化</span><br>
+                    → I⁻（或 KI）是<strong>還原劑</strong>（它令 Fe³⁺ 被還原）<br><br>
+                    <strong>Cl⁻ 和 K⁺：</strong>氧化數始終分別為 -1 和 +1，<strong>沒有改變</strong>，它們是「旁觀離子」（Spectator Ions），不參與 redox。<br><br>
+                    <strong>📋 逐一判斷選項：</strong><br>
+                    A ❌：Fe³⁺ 是被<strong>還原</strong>，不是被氧化。<br>
+                    <strong>B ✅：I⁻ 失去電子，被氧化。</strong><br>
+                    C ❌：Fe³⁺ 獲得電子，是<strong>氧化劑</strong>，不是還原劑。<br>
+                    D ❌：Cl⁻ 氧化數無變化，不是氧化劑。<br><br>
+                    <strong>💡 簡化離子方程式：</strong>去除旁觀離子 K⁺ 和 Cl⁻ 後：<br>
+                    <strong>2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂</strong><br>
+                    可清楚看到 Fe³⁺ 被還原、I⁻ 被氧化。
+                `
+        }];
+
+        // ==================== RENDER QUESTIONS ====================
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            let html = '';
+            questions.forEach((q, index) => {
+                html += `
+                    <div class="question-block" id="qBlock${q.id}" data-question-id="${q.id}">
+                        <div class="q-header">
+                            <span class="q-number">${q.id}</span>
+                            <span class="q-text">${q.text}</span>
+                        </div>
+                        <ul class="options-list">
+                            ${Object.entries(q.options).map(([letter, text]) => `
+                                <li>
+                                    <label class="option-item" id="optLabel_${q.id}_${letter}">
+                                        <input type="radio" name="q${q.id}" value="${letter}"
+                                               id="opt_${q.id}_${letter}"
+                                               onchange="onOptionSelected(${q.id}, '${letter}')">
+                                        <span class="option-letter">${letter}</span>
+                                        <span>${text}</span>
+                                    </label>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="explanation-box" id="explanation${q.id}">
+                            <span class="ai-label"><span class="sparkle">✨</span> AI 題解</span>
+                            <p>${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // ==================== OPTION SELECTION HANDLER ====================
+        function onOptionSelected(questionId, selectedLetter) {
+            const block = document.getElementById(`qBlock${questionId}`);
+            if (block) {
+                block.classList.add('answered');
+            }
+        }
+
+        // ==================== VALIDATION ====================
+        function validateForm() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            const num = document.getElementById('studentNumber').value.trim();
+            const errors = [];
+
+            if (!name) errors.push('請填寫「學生姓名」');
+            if (!cls) errors.push('請填寫「班別」');
+            if (!num) errors.push('請填寫「學號」');
+
+            // Check all questions answered
+            const unanswered = [];
+            questions.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                if (!selected) unanswered.push(q.id);
+            });
+            if (unanswered.length > 0) {
+                errors.push(`尚有題目未作答：第 ${unanswered.join('、')} 題`);
+            }
+
+            return errors;
+        }
+
+        // ==================== SUBMIT QUIZ ====================
+        function submitQuiz() {
+            // Validate
+            const errors = validateForm();
+            if (errors.length > 0) {
+                showToast('⚠️ ' + errors.join('；'), 'error');
+                // Highlight unanswered questions
+                questions.forEach(q => {
+                    const block = document.getElementById(`qBlock${q.id}`);
+                    const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    if (!selected && block) {
+                        block.style.boxShadow = '0 0 0 3px rgba(192,57,43,0.35)';
+                        setTimeout(() => {
+                            block.style.boxShadow = '';
+                        }, 2500);
+                    }
+                });
+                // Scroll to first error
+                const firstUnanswered = document.querySelector('.question-block:not(.answered)');
+                if (firstUnanswered) {
+                    firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else if (!document.getElementById('studentName').value.trim()) {
+                    document.getElementById('studentName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    document.getElementById('studentName').focus();
+                }
+                return;
+            }
+
+            // Get student info
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentClass = document.getElementById('studentClass').value.trim();
+            const studentNumber = document.getElementById('studentNumber').value.trim();
+
+            // Calculate score
+            let score = 0;
+            const answerDetails = [];
+            questions.forEach(q => {
+                const selectedEl = document.querySelector(`input[name="q${q.id}"]:checked`);
+                const studentAnswer = selectedEl ? selectedEl.value : '（未作答）';
+                const isCorrect = studentAnswer === q.correct;
+                if (isCorrect) score += 20;
+                answerDetails.push({
+                    questionId: q.id,
+                    questionText: q.text.replace(/<[^>]*>/g, ''),
+                    studentAnswer: studentAnswer,
+                    correctAnswer: q.correct,
+                    isCorrect: isCorrect,
+                    explanation: q.explanation.replace(/<[^>]*>/g, ''),
+                    optionChosenText: q.options[studentAnswer] || '（未作答）',
+                    optionCorrectText: q.options[q.correct]
+                });
+            });
+
+            // Display results
+            displayResults(score, answerDetails, studentName, studentClass, studentNumber);
+
+            // Send email via Web3Forms
+            sendEmailReport(studentName, studentClass, studentNumber, score, answerDetails);
+
+            // Scroll to results
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Disable further changes to radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+            document.getElementById('submitBtn').disabled = true;
+        }
+
+        // ==================== DISPLAY RESULTS ====================
+        function displayResults(score, answerDetails, studentName, studentClass, studentNumber) {
+            const container = document.getElementById('resultsContainer');
+            container.classList.add('active');
+
+            // Score display
+            let scoreClass = 'low';
+            let gradeEmoji = '😢';
+            let gradeText = '需要多加練習';
+            if (score >= 80) {
+                scoreClass = 'high';
+                gradeEmoji = '🌟';
+                gradeText = '表現優異！';
+            } else if (score >= 40) {
+                scoreClass = 'mid';
+                gradeEmoji = '💪';
+                gradeText = '繼續努力！';
+            }
+
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.innerHTML = `
+                <div class="score-card">
+                    <div class="score-circle ${scoreClass}">${score}</div>
+                    <div class="score-label">${gradeEmoji} ${gradeText}</div>
+                    <div class="score-detail">
+                        總分：<strong>${score} / 100</strong>（每題 20 分，共 5 題）<br>
+                        答對：<strong>${answerDetails.filter(d => d.isCorrect).length}</strong> 題 |
+                        答錯：<strong>${answerDetails.filter(d => !d.isCorrect).length}</strong> 題
+                    </div>
+                    <div class="score-detail" style="margin-top:4px;">
+                        學生：${escapeHTML(studentName)} | 班別：${escapeHTML(studentClass)} | 學號：${escapeHTML(studentNumber)}
+                    </div>
+                </div>
+            `;
+
+            // Detailed results
+            const detailedResults = document.getElementById('detailedResults');
+            let detailHTML = '<h3 style="margin-top:8px;margin-bottom:16px;color:var(--primary);">📋 逐題詳細結果</h3>';
+
+            answerDetails.forEach(detail => {
+                const statusClass = detail.isCorrect ? 'correct-review' : 'incorrect-review';
+                const statusIcon = detail.isCorrect ? '✅' : '❌';
+                const statusText = detail.isCorrect ?
+                    '<span class="status-correct">✓ 正確（+20 分）</span>' :
+                    '<span class="status-incorrect">✗ 錯誤（+0 分）</span>';
+
+                detailHTML += `
+                    <div class="question-block ${statusClass}" style="margin-bottom:14px;">
+                        <div class="q-header">
+                            <span class="q-number">${detail.questionId}</span>
+                            <span class="q-text">${detail.questionText}</span>
+                            ${statusIcon}
+                        </div>
+                        <div class="answer-compare">
+                            <span class="your-answer">👤 你的答案：<strong>${detail.studentAnswer}</strong> — ${detail.optionChosenText}</span>
+                            <span class="correct-answer-tag">✅ 正確答案：<strong>${detail.correctAnswer}</strong> — ${detail.optionCorrectText}</span>
+                        </div>
+                        <div style="margin-top:4px;">${statusText}</div>
+                        <div class="explanation-box visible" style="margin-top:10px;">
+                            <span class="ai-label"><span class="sparkle">✨</span> AI 題解</span>
+                            <p>${detail.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            detailedResults.innerHTML = detailHTML;
+        }
+
+        // ==================== SEND EMAIL VIA WEB3FORMS ====================
+        async function sendEmailReport(studentName, studentClass, studentNumber, score, answerDetails) {
+            const statusArea = document.getElementById('emailReportStatus');
+            statusArea.innerHTML =
+                '<span style="color:#5c5c5c;">📧 正在傳送成績報告至老師電郵… <span class="spinner" style="border-color:rgba(90,90,90,0.3);border-top-color:#5c5c5c;"></span></span>';
+
+            // Build email message
+            let messageBody = `
+        ╔══════════════════════════════════╗
+        ║  氧化還原反應測驗 — 成績報告  ║
+        ╚══════════════════════════════════╝
+
+        📋 學生資料
+        ──────────────────────────────
+        學生姓名：${studentName}
+        班　　別：${studentClass}
+        學　　號：${studentNumber}
+
+        📊 測驗成績
+        ──────────────────────────────
+        總分：${score} / 100
+        答對題數：${answerDetails.filter(d => d.isCorrect).length} / ${questions.length}
+        答錯題數：${answerDetails.filter(d => !d.isCorrect).length} / ${questions.length}
+
+        📝 逐題詳情
+        ──────────────────────────────
+        ${answerDetails.map(d => `
+        第 ${d.questionId} 題：${d.isCorrect ? '✅ 正確' : '❌ 錯誤'}
+          題目：${d.questionText}
+          學生答案：${d.studentAnswer}（${d.optionChosenText}）
+          正確答案：${d.correctAnswer}（${d.optionCorrectText}）
+          得分：${d.isCorrect ? '20' : '0'} 分
+
+        【AI 題解】
+        ${d.explanation}
+        ──────────────────────────────
+        `).join('\n')}
+
+        ══════════════════════════════════
+        報告生成時間：${new Date().toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong' })}
+        此報告由「氧化還原反應選擇題測驗系統」自動生成並發送。
+        ══════════════════════════════════
+            `;
+
+            // Prepare form data for Web3Forms
+            const formData = new FormData();
+            formData.append('access_key', 'adc289fc-6f9f-440c-b728-785cc6f12560');
+            formData.append('subject', `【化學科】氧化還原反應測驗成績 - ${studentName} (${studentClass}) - ${score}/100`);
+            formData.append('from_name', `${studentName} (${studentClass} No.${studentNumber})`);
+            formData.append('email', 'sylee@tswgss.edu.hk');
+            formData.append('message', messageBody);
+            formData.append('replyto', '');
+
+            // Additional custom fields for better email formatting
+            formData.append('Student_Name', studentName);
+            formData.append('Student_Class', studentClass);
+            formData.append('Student_Number', studentNumber);
+            formData.append('Total_Score', score.toString());
+            formData.append('Correct_Count', answerDetails.filter(d => d.isCorrect).length.toString());
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    statusArea.innerHTML =
+                        '<span style="color:#2d8b4e;">✅ 成績報告已成功傳送至老師電郵（sylee@tswgss.edu.hk）</span>';
+                    showToast('📧 成績報告已成功發送至老師電郵！', 'success');
+                } else {
+                    console.warn('Web3Forms response:', result);
+                    statusArea.innerHTML =
+                        '<span style="color:#c0392b;">⚠️ 電郵傳送失敗，但你的成績已顯示在下方。請通知老師。</span>';
+                    showToast('⚠️ 電郵傳送出現問題，但成績已顯示。請通知老師。', 'error');
+                }
+            } catch (err) {
+                console.error('Web3Forms error:', err);
+                statusArea.innerHTML =
+                    '<span style="color:#c0392b;">⚠️ 無法連接電郵服務。你的成績已顯示在下方，請手動通知老師或列印此頁面。</span>';
+                showToast('⚠️ 無法連接電郵服務，請列印成績報告。', 'error');
+            }
+        }
+
+        // ==================== RESET QUIZ ====================
+        function resetQuiz() {
+            if (confirm('確定要重新作答嗎？這將會清除所有已選擇的答案和成績報告。')) {
+                // Clear all radio buttons
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                    radio.disabled = false;
+                });
+                // Clear student info (optional - keep or clear based on preference)
+                // document.getElementById('studentName').value = '';
+                // document.getElementById('studentClass').value = '';
+                // document.getElementById('studentNumber').value = '';
+                // Remove answered class
+                document.querySelectorAll('.question-block').forEach(block => {
+                    block.classList.remove('answered', 'correct-review', 'incorrect-review');
+                    block.style.boxShadow = '';
+                });
+                // Hide results
+                document.getElementById('resultsContainer').classList.remove('active');
+                document.getElementById('scoreDisplay').innerHTML = '';
+                document.getElementById('detailedResults').innerHTML = '';
+                document.getElementById('emailReportStatus').innerHTML = '';
+                document.getElementById('emailStatusArea').innerHTML = '';
+                document.getElementById('submitBtn').disabled = false;
+                // Hide explanations
+                document.querySelectorAll('.explanation-box').forEach(box => {
+                    box.classList.remove('visible');
+                });
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast('🔄 已重置測驗，請重新作答。', 'info');
+            }
+        }
+
+        // ==================== SCROLL TO QUIZ ====================
+        function scrollToQuiz() {
+            document.getElementById('quizCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // ==================== UTILITY ====================
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            renderQuestions();
+            // Add input event listeners for real-time validation feel
+            document.getElementById('studentName').addEventListener('input', clearFieldError);
+            document.getElementById('studentClass').addEventListener('input', clearFieldError);
+            document.getElementById('studentNumber').addEventListener('input', clearFieldError);
+        }
+
+        function clearFieldError() {
+            this.style.borderColor = '';
+            this.style.boxShadow = '';
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
